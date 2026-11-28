@@ -2235,6 +2235,7 @@
       .gv-rv__img{width:100%;height:auto;border-radius:18px;border:1px solid #26262a;box-shadow:0 30px 80px rgba(0,0,0,.6);display:block}
       .gv-rv__row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
       .gv-rv__btn{appearance:none;border:1px solid #2a2a2e;background:#141416;color:#f2f2f2;font:600 14px/1 var(--sans,system-ui);padding:12px 18px;border-radius:999px;cursor:pointer;text-decoration:none}
+      .gv-rv__hint{margin:0;text-align:center;color:#a9a9a9;font:400 13px/1.4 var(--sans,system-ui)}.gv-rv__hint[hidden]{display:none}
       .gv-rv__btn--x{background:#c6f432;color:#0a0a0a;border-color:#c6f432}
       @keyframes gvIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
     </style>
@@ -2247,6 +2248,7 @@
           <button class="gv-rv__btn" type="button" data-gv-again>New weapon</button>
           <button class="gv-rv__btn" type="button" data-gv-close>Close</button>
         </div>
+        <p class="gv-rv__hint" data-gv-hint hidden>Card downloaded. Attach it to your post on X.</p>
       </div>
     </div>
     <script>
@@ -2290,12 +2292,26 @@
                  FCFS:"I secured an FCFS spot for @GearVaultNFT. 2222 pixel weapons on Robinhood Chain. Check yours at gearvault.fun",
                  PUBLIC:"Gearing up for the @GearVaultNFT public mint. 2222 pixel weapons on Robinhood Chain. gearvault.fun",
                  HOLDER:"I secured a GTD Holder spot for @GearVaultNFT. 2222 pixel weapons on Robinhood Chain. Check yours at gearvault.fun"};
-        function open(tier,addr){gvLast=[tier,addr];res.hidden=true;gvRender(tier,addr).then(function(u){img.src=u;dl.href=u;sh.href="https://x.com/intent/post?text="+encodeURIComponent(TXT[tier]||(tier.indexOf("HOLDER")===0?TXT.HOLDER:TXT.GTD));rv.hidden=false;})
+        function open(tier,addr){gvLast=[tier,addr];res.hidden=true;gvRender(tier,addr).then(function(u){img.src=u;dl.href=u;gvTxt=TXT[tier]||(tier.indexOf("HOLDER")===0?TXT.HOLDER:TXT.GTD);sh.href="#";var hn=document.querySelector("[data-gv-hint]");if(hn)hn.hidden=true;rv.hidden=false;})
           .catch(function(){msg.textContent="Could not build your card. Try again.";});}
         form.addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();
           var a=input.value.trim();if(!/^0x[a-fA-F0-9]{40}$/.test(a)){msg.classList.remove("is-info");msg.textContent="That doesn't look like a valid wallet address.";return}
           if(!GV_OPEN){res.hidden=true;msg.classList.add("is-info");msg.textContent="Coming soon.";return}
           msg.textContent="";gvSha(a.toLowerCase()).then(function(hh){open(GV_MAP[hh]||"PUBLIC",a)});},true);
+        var gvTxt="";
+        function gvFile(){return fetch(img.src).then(function(r){return r.blob()}).then(function(b){return new File([b],"gearvault-card.jpg",{type:"image/jpeg"})})}
+        sh.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();
+          var t=gvTxt, w=null, mob=/Android|iPhone|iPad/i.test(navigator.userAgent);
+          if(!mob) w=window.open("about:blank","_blank");
+          gvFile().then(function(f){
+            if(mob&&navigator.canShare&&navigator.canShare({files:[f]})){
+              return navigator.share({files:[f],text:t}).catch(function(err){if(err&&err.name!=="AbortError")location.href="https://x.com/intent/post?text="+encodeURIComponent(t.replace(/\s*(Check yours at )?gearvault\.fun/i,""))});}
+            var a=document.createElement("a");a.href=img.src;a.download="gearvault-card.jpg";document.body.appendChild(a);a.click();a.remove();
+            var hint=document.querySelector("[data-gv-hint]");if(hint)hint.hidden=false;
+            var u="https://x.com/intent/post?text="+encodeURIComponent(t.replace(/\s*(Check yours at )?gearvault\.fun/i,""));
+            if(w)w.location.href=u;else location.href=u;
+          }).catch(function(){if(w)w.close();});
+        },true);
         document.querySelector("[data-gv-again]").addEventListener("click",function(){if(gvLast)open(gvLast[0],gvLast[1])});
         rv.addEventListener("click",function(e){if(e.target===rv||e.target.closest("[data-gv-close]"))rv.hidden=true});
         document.addEventListener("keydown",function(e){if(e.key==="Escape")rv.hidden=true});
