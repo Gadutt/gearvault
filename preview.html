@@ -829,15 +829,13 @@
       .x-mq__c { position: relative; } .x-mq__c::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .03) 44%, rgb(255 255 255 / .22) 50%, rgb(255 255 255 / .03) 56%, transparent 70%) var(--gx, 50%) 0 / 300% 100% no-repeat, linear-gradient(180deg, rgb(255 255 255 / .12), transparent 35%); } .x-mq__c img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 7; object-fit: cover; }
       .x-holo { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: rgb(0 0 0 / .82); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; perspective: 1200px; }
       .x-holo.is-open { opacity: 1; pointer-events: auto; }
-      .x-holo__card { --rx: 0deg; --ryn: 0; --ry: 0deg; --mx: 50%; --my: 50%; --o: 0; position: relative; width: min(76vw, 360px); aspect-ratio: 5 / 7; border-radius: 22px; overflow: hidden;
-        transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(.9); transition: transform .5s cubic-bezier(.16,1,.3,1); transform-style: preserve-3d; touch-action: none;
-        box-shadow: 0 40px 80px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .08); will-change: transform; }
+      .x-holo__stage { perspective: 1100px; } .x-holo__card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --o: 0; position: relative; width: min(76vw, 360px); aspect-ratio: 5 / 7; transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(.9); transform-style: preserve-3d; touch-action: none; transition: transform .5s cubic-bezier(.16,1,.3,1); will-change: transform; cursor: grab; }
       .x-holo.is-open .x-holo__card { transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1); }
-      .x-holo__card.is-live { transition: transform .08s linear; }
-      .x-holo__card img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
-      .x-holo__shine, .x-holo__glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 2; transform: translateZ(2px); } .x-holo__glare { opacity: calc(.4 + var(--o) * .6); mix-blend-mode: normal; background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / .38) 0%, rgb(255 255 255 / .1) 22%, transparent 48%), linear-gradient(180deg, rgb(255 255 255 / .1), transparent 30%, rgb(0 0 0 / .25)); } .x-holo__card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset calc(var(--ry) * -0.12) calc(var(--rx) * 0.12) 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .1); }
+      .x-holo__card.is-live { transition: none; cursor: grabbing; }
+      .x-holo__face { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .08); } .x-holo__face--front { transform: translateZ(3px); } .x-holo__face--back { transform: rotateY(180deg) translateZ(3px); background: #0b0d0a; } .x-holo__face img { display: block; width: 100%; height: 100%; object-fit: cover; } .x-holo__edge { position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(90deg, #2a2f26, #11140f 50%, #2a2f26); } .x-holo__card::before { content: ""; position: absolute; inset: 6% 4%; transform: translateZ(-60px); border-radius: 30px; background: rgb(0 0 0 / .55); filter: blur(30px); }
+      .x-holo__shine, .x-holo__glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 2; transform: translateZ(2px); } .x-holo__glare { opacity: calc(.4 + var(--o) * .6); mix-blend-mode: normal; background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / .38) 0%, rgb(255 255 255 / .1) 22%, transparent 48%), linear-gradient(180deg, rgb(255 255 255 / .1), transparent 30%, rgb(0 0 0 / .25)); }
       .x-holo__shine { opacity: calc(.55 + var(--o) * .45); mix-blend-mode: normal; background: linear-gradient(calc(110deg + var(--ry) * 2), transparent calc(var(--mx) - 30%), rgb(255 255 255 / .06) calc(var(--mx) - 14%), rgb(255 255 255 / .42) var(--mx), rgb(255 255 255 / .06) calc(var(--mx) + 14%), transparent calc(var(--mx) + 30%)); }
-      .x-holo__glare { opacity: calc(.4 + var(--o) * .6); mix-blend-mode: normal; background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / .38) 0%, rgb(255 255 255 / .1) 22%, transparent 48%), linear-gradient(180deg, rgb(255 255 255 / .1), transparent 30%, rgb(0 0 0 / .25)); } .x-holo__card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset calc(var(--ry) * -0.12) calc(var(--rx) * 0.12) 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .1); }
+      .x-holo__glare { opacity: calc(.4 + var(--o) * .6); mix-blend-mode: normal; background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / .38) 0%, rgb(255 255 255 / .1) 22%, transparent 48%), linear-gradient(180deg, rgb(255 255 255 / .1), transparent 30%, rgb(0 0 0 / .25)); }
       .x-holo__hint { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .2em; color: rgb(255 255 255 / .5); }
       
       /* intro splash: in the markup and animating from first paint (pure CSS); a <noscript> rule hides it for no-JS readers */
@@ -935,7 +933,7 @@
     <script>document.documentElement.classList.add("x-splashing", "x-mpa");</script>
   </head>
   <body>
-  <div class="x-holo" data-holo-modal aria-hidden="true"><div class="x-holo__card" data-holo-card><img alt="" data-holo-img><div class="x-holo__shine"></div><div class="x-holo__glare"></div></div><p class="x-holo__hint">DRAG OR TILT YOUR PHONE · TAP OUTSIDE TO CLOSE</p></div>
+  <div class="x-holo" data-holo-modal aria-hidden="true"><div class="x-holo__stage"><div class="x-holo__card" data-holo-card><div class="x-holo__edge" style="transform:translateZ(-2.4px)"></div><div class="x-holo__edge" style="transform:translateZ(-1.6px)"></div><div class="x-holo__edge" style="transform:translateZ(-0.8px)"></div><div class="x-holo__edge" style="transform:translateZ(0px)"></div><div class="x-holo__edge" style="transform:translateZ(0.8px)"></div><div class="x-holo__edge" style="transform:translateZ(1.6px)"></div><div class="x-holo__edge" style="transform:translateZ(2.4px)"></div><div class="x-holo__face x-holo__face--front"><img alt="" data-holo-img><div class="x-holo__shine"></div><div class="x-holo__glare"></div></div><div class="x-holo__face x-holo__face--back"><img alt="" src="card_back.png"><div class="x-holo__shine"></div><div class="x-holo__glare"></div></div></div></div><p class="x-holo__hint">SWIPE TO SPIN · TAP OUTSIDE TO CLOSE</p></div>
 
     <div class="x-splash" id="x-splash" role="dialog" aria-modal="true" aria-label="Welcome to GEARVAULT">
       <img class="x-splash__logo" src="logo_white.png" alt="GEARVAULT" />
@@ -1927,24 +1925,32 @@
             requestAnimationFrame(tick);
           })();
         })();
-        /* holo card viewer */
+        /* 3D card viewer: front + back, swipe to spin 360, reflection follows the angle */
         (function () {
           var m = $("[data-holo-modal]"), card = $("[data-holo-card]"), img = $("[data-holo-img]"); if (!m) return;
-          var idle = null, t0 = 0, raf = 0;
-          function set(px, py, o) { var rx = (0.5 - py) * 28, ry = (px - 0.5) * 34;
-            card.style.setProperty("--rx", rx.toFixed(2) + "deg"); card.style.setProperty("--ry", ry.toFixed(2) + "deg");
-            card.style.setProperty("--mx", (px * 100).toFixed(1) + "%"); card.style.setProperty("--my", (py * 100).toFixed(1) + "%"); card.style.setProperty("--o", o); }
-          function loop(t) { if (!idle) return; var k = (t - t0) / 1000; set(0.5 + Math.sin(k * 1.1) * 0.32, 0.5 + Math.cos(k * 0.8) * 0.26, 0.6); raf = requestAnimationFrame(loop); }
-          function startIdle() { card.classList.remove("is-live"); idle = true; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
-          function stopIdle() { idle = false; cancelAnimationFrame(raf); card.classList.add("is-live"); }
-          var back = null;
-          function onMove(e) { var r = card.getBoundingClientRect(); var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); stopIdle(); set(px, py, 1); clearTimeout(back); back = setTimeout(startIdle, 1800); }
-          card.addEventListener("pointermove", onMove); card.addEventListener("pointerdown", onMove);
-          card.addEventListener("pointerleave", function () { clearTimeout(back); back = setTimeout(startIdle, 400); });
-          window.addEventListener("deviceorientation", function (e) { if (!m.classList.contains("is-open") || e.gamma == null) return; stopIdle(); var px = Math.min(1, Math.max(0, 0.5 + e.gamma / 50)), py = Math.min(1, Math.max(0, 0.5 + (e.beta - 40) / 60)); set(px, py, 1); clearTimeout(back); back = setTimeout(startIdle, 2500); });
-          function open(src) { img.src = src; m.classList.add("is-open"); m.setAttribute("aria-hidden", "false"); if (!reduced) startIdle(); else set(0.5, 0.5, 0.4);
+          var ry = 0, rx = 0, vy = 0, drag = null, open_ = false, last = 0, gx = 0, gy = 0, idleAt = 0;
+          function apply() {
+            card.style.setProperty("--ry", (ry + gx).toFixed(2) + "deg"); card.style.setProperty("--rx", (rx + gy).toFixed(2) + "deg");
+            var a = ((ry + gx) % 360 + 360) % 360; var facing = a > 90 && a < 270; var local = facing ? a - 180 : (a > 180 ? a - 360 : a);
+            var px = 0.5 + Math.max(-1, Math.min(1, local / 60)) * 0.5, py = 0.5 - Math.max(-1, Math.min(1, (rx + gy) / 30)) * 0.5;
+            card.style.setProperty("--mx", (px * 100).toFixed(1) + "%"); card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+            card.style.setProperty("--o", Math.min(1, Math.abs(local) / 40 + Math.abs(vy) / 6).toFixed(2));
+          }
+          function loop(t) { if (!open_) return; var dt = Math.min(40, t - (last || t)); last = t;
+            if (!drag) { if (Math.abs(vy) > 0.02) { ry += vy * dt / 16; vy *= Math.pow(0.95, dt / 16); }
+              else if (!reduced && t > idleAt) { ry += dt * 0.02; }
+              rx += (0 - rx) * 0.06; }
+            apply(); requestAnimationFrame(loop); }
+          card.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, ry: ry, rx: rx, t: performance.now(), lx: e.clientX }; vy = 0; card.classList.add("is-live"); try { card.setPointerCapture(e.pointerId); } catch (er) {} });
+          card.addEventListener("pointermove", function (e) { if (!drag) return; var now = performance.now();
+            ry = drag.ry + (e.clientX - drag.x) * 0.7; rx = Math.max(-25, Math.min(25, drag.rx - (e.clientY - drag.y) * 0.3));
+            vy = (e.clientX - drag.lx) * 0.7 * 16 / Math.max(8, now - drag.t); drag.lx = e.clientX; drag.t = now; });
+          function up() { if (!drag) return; drag = null; card.classList.remove("is-live"); idleAt = performance.now() + 2500; }
+          card.addEventListener("pointerup", up); card.addEventListener("pointercancel", up);
+          window.addEventListener("deviceorientation", function (e) { if (!open_ || e.gamma == null) return; gx += (Math.max(-30, Math.min(30, e.gamma)) * 0.8 - gx) * 0.2; gy += (Math.max(-20, Math.min(20, (e.beta || 40) - 40)) * -0.5 - gy) * 0.2; });
+          function open(src) { img.src = src; ry = -18; rx = 0; vy = 0; gx = gy = 0; idleAt = performance.now() + 900; m.classList.add("is-open"); m.setAttribute("aria-hidden", "false"); open_ = true; last = 0; requestAnimationFrame(loop);
             try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") DeviceOrientationEvent.requestPermission().catch(function () {}); } catch (e) {} }
-          function close() { m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true"); idle = false; cancelAnimationFrame(raf); }
+          function close() { m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true"); open_ = false; }
           document.addEventListener("click", function (e) { var b = e.target.closest("[data-holo]"); if (b) { e.preventDefault(); open(b.getAttribute("data-holo")); } });
           m.addEventListener("click", function (e) { if (!e.target.closest("[data-holo-card]")) close(); });
           document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
