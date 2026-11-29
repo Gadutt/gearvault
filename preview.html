@@ -826,7 +826,7 @@
       .x-mq__c { flex: 0 0 auto; width: clamp(110px, 28vw, 170px); padding: 0; border: 0; background: #111; border-radius: 14px; overflow: hidden; cursor: pointer;
         box-shadow: 0 10px 22px rgb(0 0 0 / .5); transition: transform .25s cubic-bezier(.16,1,.3,1); -webkit-tap-highlight-color: transparent; }
       .x-mq__c { position: relative; }
-      .x-mq__c { position: relative; } .x-mq__c::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .08) 40%, rgb(255 255 255 / .55) 50%, rgb(255 255 255 / .08) 60%, transparent 70%) var(--gx, 50%) 0 / 300% 100% no-repeat, linear-gradient(180deg, rgb(255 255 255 / .12), transparent 35%); } .x-mq__c img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 7; object-fit: cover; }
+      .x-mq__c { position: relative; } .x-mq__c::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .03) 44%, rgb(255 255 255 / .22) 50%, rgb(255 255 255 / .03) 56%, transparent 70%) var(--gx, 50%) 0 / 300% 100% no-repeat, linear-gradient(180deg, rgb(255 255 255 / .12), transparent 35%); } .x-mq__c img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 7; object-fit: cover; }
       .x-holo { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: rgb(0 0 0 / .82); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; perspective: 1200px; }
       .x-holo.is-open { opacity: 1; pointer-events: auto; }
       .x-holo__card { --rx: 0deg; --ryn: 0; --ry: 0deg; --mx: 50%; --my: 50%; --o: 0; position: relative; width: min(76vw, 360px); aspect-ratio: 5 / 7; border-radius: 22px; overflow: hidden;
@@ -1911,13 +1911,21 @@
           });
         })();
 
-        /* strip reflection follows phone tilt / pointer */
+        /* strip reflection: thin sheen on every card, shifts with its position on screen + phone tilt */
         (function () {
           var mq = document.querySelector(".x-mq"); if (!mq || reduced) return;
-          var tgt = 50, cur = 50;
-          window.addEventListener("deviceorientation", function (e) { if (e.gamma != null) tgt = Math.max(0, Math.min(100, 50 - e.gamma * 2.2)); });
-          mq.addEventListener("pointermove", function (e) { var r = mq.getBoundingClientRect(); tgt = 100 - (e.clientX - r.left) / r.width * 100; });
-          (function tick(t) { if (!("ontouchstart" in window) && tgt === 50) tgt = 50 + Math.sin(t / 1600) * 40; cur += (tgt - cur) * 0.08; mq.style.setProperty("--gx", cur.toFixed(1) + "%"); requestAnimationFrame(tick); })(0);
+          var cards = [].slice.call(mq.querySelectorAll(".x-mq__c")), tilt = 0, tiltT = 0, vw = window.innerWidth;
+          window.addEventListener("resize", function () { vw = window.innerWidth; });
+          window.addEventListener("deviceorientation", function (e) { if (e.gamma != null) tiltT = Math.max(-30, Math.min(30, e.gamma)); });
+          (function tick() {
+            tilt += (tiltT - tilt) * 0.1;
+            var r0 = mq.getBoundingClientRect();
+            if (r0.bottom > 0 && r0.top < window.innerHeight) {
+              for (var i = 0; i < cards.length; i++) { var r = cards[i].getBoundingClientRect(); if (r.right < 0 || r.left > vw) continue;
+                var x = (r.left + r.width / 2) / vw; cards[i].style.setProperty("--gx", (100 - x * 100 - tilt * 1.5).toFixed(1) + "%"); }
+            }
+            requestAnimationFrame(tick);
+          })();
         })();
         /* holo card viewer */
         (function () {
