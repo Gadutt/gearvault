@@ -2042,6 +2042,7 @@
     <script>
       /* ---- featured drops carousel + active nav ---- */
       (function () {
+        var reducedMo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var track = document.querySelector("[data-track]");
         if (track) (function () {
         var prev = document.querySelector('[data-drops="-1"]'), next = document.querySelector('[data-drops="1"]');
@@ -2050,7 +2051,6 @@
           return card ? card.getBoundingClientRect().width + 18 : 280;
         }
         function sync() {}
-        var reducedMo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var pending = null, settleT = null;
         function settle() {
           clearTimeout(settleT);
