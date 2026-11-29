@@ -1256,29 +1256,23 @@
           <div class="x-wrap">
             <div class="x-head x-head--center">
               <p class="x-eyebrow">Mint</p>
-              <h2>Vault opens soon</h2>
+              <h2>Minting on OpenSea</h2>
             </div>
             <div class="x-panel x-mint">
               <div class="x-mint__top">
                 <span class="x-status" data-mint-status>Coming soon</span>
+                <span class="x-mono" data-phase-timer style="font-size:12px;color:#f2f4ef;opacity:.75;white-space:nowrap"></span>
               </div>
+              <video class="x-mint__prev" src="mint_preview.mp4" autoplay muted loop playsinline style="width:100%;max-width:300px;margin:0 auto;display:block;border-radius:18px"></video>
               <div class="x-supply">
-                <div class="x-supply__row"><span>Supply</span><b><span data-minted>0</span> / 2,222</b></div>
+                <div class="x-supply__row"><span>Minted</span><b><span data-minted>0</span> / 2,222</b></div>
                 <div class="x-bar-track" role="progressbar" aria-label="Minted" aria-valuemin="0" aria-valuemax="2222" aria-valuenow="0"><div class="x-bar-fill" data-supply-fill></div></div>
               </div>
-              <dl class="x-facts">
-                <div><dt>Price</dt><dd data-price>TBA</dd></div>
-                <div><dt>Mint date</dt><dd>TBA</dd></div>
-                <div><dt>Chain</dt><dd data-chain>Robinhood Chain</dd></div>
-              </dl>
+              <style>.x-mint .x-phases li,.x-mint .x-supply__row,.x-mint .x-facts dd,.x-mint .x-mint__note{color:#f2f4ef}.x-mint .x-facts dt{color:rgba(242,244,239,.55)}.x-mint .x-phases li b{color:#c6f432}.x-panel.x-mint{border-radius:26px}.x-mint .x-status{white-space:nowrap;font-size:13px;border-radius:999px;padding-left:14px;padding-right:16px}.x-mint .x-cap{border-radius:999px;padding-left:22px}.x-mint .x-cap .x-cap__go{border-radius:50%}.x-mint .x-bar-track,.x-mint .x-bar-fill{border-radius:999px}.x-mint .x-phases li{border-radius:16px!important}.x-mint .x-facts>div{border-radius:14px}</style><p class="x-mint__note" style="margin:0 0 -8px;font-size:11px;letter-spacing:.12em;opacity:.6;white-space:nowrap">NOV 30, 2026 · UTC+0 · ROBINHOOD CHAIN</p><ol class="x-phases" data-phases style="list-style:none;display:grid;gap:8px;margin:0;padding:0"></ol>
               <div class="x-mint__act">
-                <button class="x-cap x-cap--main" type="button" data-mint disabled><span class="x-cap__title" data-mint-title>Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
+                <a class="x-cap x-cap--main" href="https://opensea.io/collection/gearvault-481820309" target="_blank" rel="noopener"><span class="x-cap__title">Mint on OpenSea</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></a>
               </div>
-              <div class="x-wallet-line">
-                <span>Wallet: <span class="x-mono" data-wallet-addr>not connected</span></span>
-                <button class="x-cap" type="button" data-wallet><span class="x-cap__title" data-wallet-label>Connect Wallet</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" /><rect x="4" y="8" width="16" height="11" rx="2.5" /><path d="M16 13.5h.01" /></svg></span></button>
-              </div>
-              
+              <p class="x-mint__note" style="text-align:center;font-size:12px;opacity:.6;margin:0">Official collection only. Always mint from the link above.</p>
             </div>
           </div>
         </section>
@@ -1414,24 +1408,40 @@
         }
         function byFile(file) { return POOL.filter(function (c) { return c.file === file; })[0]; }
 
-        /* ---- mint panel ---- */
-        $("[data-price]").textContent = MINT_PRICE;
-        $("[data-chain]").textContent = CHAIN_NAME;
-        var minted = 0;
-        $("[data-minted]").textContent = minted.toLocaleString("en-US");
-        $("[data-supply-fill]").style.width = (minted / MAX_SUPPLY) * 100 + "%";
-        var qty = 1, mintBtn = $("[data-mint]"); /* mint quantity fixed at 1 */
-        function renderQty() {
-          $("[data-mint-title]").textContent = MINT_LIVE ? "Mint " + qty : "Mint · soon";
-        }
-        mintBtn.disabled = !MINT_LIVE;
-        if (MINT_LIVE) { $("[data-mint-status]").textContent = "Live"; }
-        mintBtn.addEventListener("click", function () {
-          if (!MINT_LIVE) return;
-          /* Mint transaction goes here once CONTRACT_ADDRESS is set. No transaction is sent from this page yet. */
-          toast(CONTRACT_ADDRESS ? "Minting is not wired up yet." : "Contract address not set.");
+        /* ---- mint panel (OpenSea drop, preview + live phase) ---- */
+        var _dc=$("[data-chain]"); if(_dc) _dc.textContent = CHAIN_NAME;
+        var PHASES = [
+          { n: "VAULT", s: "2026-11-30T16:00:00Z", e: "2026-11-30T17:00:00Z", p: "Free" },
+          { n: "OG | HOLDER | FIRST SUPPORTER", s: "2026-11-30T17:00:00Z", e: "2026-11-30T19:05:00Z", p: "Free" },
+          { n: "GTD", s: "2026-11-30T19:05:00Z", e: "2026-11-30T21:10:00Z", p: "Free" },
+          { n: "FCFS", s: "2026-11-30T21:10:00Z", e: "2026-11-30T23:15:00Z", p: "$0.15" },
+          { n: "PUBLIC MINT", s: "2026-11-30T23:15:00Z", e: "2026-12-01T23:15:00Z", p: "$0.25" }
+        ];
+        function fmtUTC(d) { var h = d.getUTCHours(), m = d.getUTCMinutes(), ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + (m < 10 ? "0" : "") + m + " " + ap; }
+        function fmtLeft(ms) { var t = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60; return (d ? d + "d " : "") + (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec; }
+        var phList = $("[data-phases]");
+        PHASES.forEach(function (ph, i) {
+          var li = document.createElement("li");
+          li.style.cssText = "display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);font-size:14px";
+          li.innerHTML = "<span><b style='opacity:.5;margin-right:8px'>0" + (i + 1) + "</b>" + ph.n + "</span><span style='white-space:nowrap'>" + fmtUTC(new Date(ph.s)) + " · " + ph.p + "</span>";
+          ph.el = li; phList.appendChild(li);
         });
-        renderQty();
+        function tickPhase() {
+          var now = Date.now(), cur = null, next = null;
+          PHASES.forEach(function (ph) { var s = Date.parse(ph.s), e = Date.parse(ph.e); ph.el.style.borderColor = "rgba(255,255,255,.1)"; ph.el.style.background = "transparent"; if (now >= s && now < e) cur = ph; if (!next && now < s) next = ph; });
+          var st = $("[data-mint-status]"), tm = $("[data-phase-timer]");
+          if (cur) { cur.el.style.borderColor = "var(--x-lime)"; cur.el.style.background = "rgba(198,244,50,.08)"; st.textContent = "Live · " + cur.n; tm.textContent = "ends in " + fmtLeft(Date.parse(cur.e) - now); }
+          else if (next) { st.textContent = next === PHASES[0] ? "Coming soon" : "Next · " + next.n; tm.textContent = "starts in " + fmtLeft(Date.parse(next.s) - now); }
+          else { st.textContent = "Mint ended"; tm.textContent = ""; }
+        }
+        tickPhase(); setInterval(tickPhase, 1000);
+        /* live minted count from chain (read-only) */
+        function loadMinted() {
+          fetch("https://robinhood-rpc.publicnode.com", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: "0xe48d1bbf28afb85550f4f19b3e7ac0a32c2b715a", data: "0x18160ddd" }, "latest"] }) })
+            .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.result || j.result === "0x") return; var n = parseInt(j.result, 16); if (isNaN(n)) return; $("[data-minted]").textContent = n.toLocaleString("en-US"); $("[data-supply-fill]").style.width = Math.min(100, n / MAX_SUPPLY * 100) + "%"; })
+            .catch(function () {});
+        }
+        loadMinted(); setInterval(loadMinted, 30000);
 
         /* ---- wallet ---- */
         var walletBtns = $$("[data-wallet]");
@@ -1444,7 +1454,7 @@
             b.classList.toggle("is-connected", !!a);
             b.title = a || "";
           });
-          $("[data-wallet-addr]").textContent = a ? shortAddr(a) : "not connected";
+          var wa = $("[data-wallet-addr]"); if (wa) wa.textContent = a ? shortAddr(a) : "not connected";
         }
         /* EIP-6963 discovery */
         var announced = [];
