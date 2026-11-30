@@ -815,6 +815,51 @@
         .x-drop:hover .x-drop__tile, .x-drop__tile:active { transform: none; }
       }
 
+
+
+
+      /* about / rarity / roadmap */
+      .x-about { padding-block: clamp(36px, 7vw, 72px); }
+      .x-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      @media (min-width: 720px) { .x-facts { grid-template-columns: repeat(4, 1fr); } }
+      .x-fact { padding: 18px 16px; border-radius: 16px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .08); display: grid; gap: 4px; }
+      .x-fact b { font-size: clamp(26px, 7vw, 36px); line-height: 1; color: var(--x-lime); font-weight: 800; }
+      .x-fact span { font-size: 13px; color: var(--text-secondary); }
+      .x-stats-line { margin-top: 14px; font-size: 13px; letter-spacing: .04em; color: var(--text-secondary); }
+      .x-tiers { display: grid; gap: 8px; }
+      .x-tier { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .08); }
+      .x-tier i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
+      .x-tier b { font-weight: 700; color: var(--c); }
+      .x-road { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
+      .x-road li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 0 0 22px; position: relative; }
+      .x-road li::before { content: ""; position: absolute; left: 21px; top: 40px; bottom: 0; width: 2px; background: rgb(255 255 255 / .1); }
+      .x-road li:last-child::before { display: none; }
+      .x-road__n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; border: 1px solid rgb(255 255 255 / .15); color: var(--text-secondary); background: #0c0e0b; }
+      .x-road li.is-done .x-road__n { background: var(--x-lime); color: #0b0d08; border-color: var(--x-lime); }
+      .x-road li.is-now .x-road__n { border-color: var(--x-lime); color: var(--x-lime); box-shadow: 0 0 0 4px rgb(204 255 0 / .12); }
+      .x-road b { display: block; font-size: 17px; margin: 10px 0 4px; }
+      .x-road p { margin: 0; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+      /* card marquee + holo viewer */
+      .x-mq { grid-area: fan; width: 100vw; margin-inline: calc(50% - 50vw); display: grid; gap: 14px; overflow: hidden; padding: 6px 0;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+      .x-mq__row { overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .x-mq__row::-webkit-scrollbar { display: none; } .x-mq__row.is-drag { cursor: grabbing; }
+      .x-mq__track { display: flex; gap: 12px; width: max-content; padding: 8px 0; will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden; }
+      @keyframes x-mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .x-mq__c { flex: 0 0 auto; width: clamp(110px, 28vw, 170px); padding: 0; border: 0; background: transparent; border-radius: 7% / 4.8%; overflow: hidden; cursor: pointer;
+        box-shadow: 0 10px 22px rgb(0 0 0 / .5); transition: transform .25s cubic-bezier(.16,1,.3,1); -webkit-tap-highlight-color: transparent; }
+      .x-mq__c { position: relative; }
+      .x-mq__c { position: relative; } .x-mq__c::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .03) 44%, rgb(255 255 255 / .22) 50%, rgb(255 255 255 / .03) 56%, transparent 70%) var(--gx, 50%) 0 / 300% 100% no-repeat, linear-gradient(180deg, rgb(255 255 255 / .12), transparent 35%); } .x-mq__c img { -webkit-user-drag: none; pointer-events: none; display: block; width: 100%; height: auto; aspect-ratio: 469 / 683; object-fit: cover; }
+      .x-holo { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: rgb(4 5 4 / .94); opacity: 0; pointer-events: none; transition: opacity .3s; perspective: 1200px; }
+      .x-holo.is-open { opacity: 1; pointer-events: auto; }
+      .x-holo__stage { perspective: 1100px; transform: scale(.9); transition: transform .45s cubic-bezier(.16,1,.3,1); } .x-holo.is-open .x-holo__stage { transform: scale(1); } .x-holo__card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --o: 0; position: relative; width: min(76vw, 360px); aspect-ratio: 469 / 683; transform-style: preserve-3d; touch-action: none; will-change: transform; cursor: grab; }
+      
+      .x-holo__card.is-live { transition: none; cursor: grabbing; }
+      .x-holo__face { position: absolute; inset: 0; border-radius: 6.2% / 4.26%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .x-holo__face--front { transform: translateZ(3px); isolation: isolate; } .x-holo__face--back { transform: rotateY(180deg) translateZ(3px); } .x-holo__face img { display: block; width: 100%; height: 100%; object-fit: cover; } .x-holo__edge { position: absolute; inset: 1px; border-radius: 6.2% / 4.26%; background: linear-gradient(90deg, #2a2f26, #11140f 50%, #2a2f26); } .x-holo__card::before { content: ""; position: absolute; inset: 6% 4%; transform: translateZ(-60px); border-radius: 30px; background: rgb(0 0 0 / .55); filter: blur(30px); }
+      .x-holo__shine, .x-holo__glare { position: absolute; pointer-events: none; z-index: 2; will-change: transform, opacity; } .x-holo__glare { width: 200%; height: 200%; left: -50%; top: -50%; background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / .3) 0%, rgb(255 255 255 / .08) 14%, transparent 30%); }
+      .x-holo__shine { top: -10%; bottom: -10%; left: -150%; width: 400%; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .05) 45%, rgb(255 255 255 / .38) 50%, rgb(255 255 255 / .05) 55%, transparent 62%); }
+      .x-holo__glare { width: 200%; height: 200%; left: -50%; top: -50%; background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / .3) 0%, rgb(255 255 255 / .08) 14%, transparent 30%); }
+      .x-holo__hint { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .2em; color: rgb(255 255 255 / .5); }
+      
       /* intro splash: in the markup and animating from first paint (pure CSS); a <noscript> rule hides it for no-JS readers */
       .x-splash {
         position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -910,6 +955,8 @@
     <script>document.documentElement.classList.add("x-splashing", "x-mpa");</script>
   </head>
   <body>
+  <div class="x-holo" data-holo-modal aria-hidden="true"><div class="x-holo__stage"><div class="x-holo__card" data-holo-card><div class="x-holo__edge" style="transform:translateZ(-1.5px)"></div><div class="x-holo__edge" style="transform:translateZ(0)"></div><div class="x-holo__edge" style="transform:translateZ(1.5px)"></div><div class="x-holo__face x-holo__face--front"><img alt="" data-holo-img><div class="x-holo__shine"></div><div class="x-holo__glare"></div></div><div class="x-holo__face x-holo__face--back"><img alt="" src="card_back.png"><div class="x-holo__shine"></div><div class="x-holo__glare"></div></div></div></div><p class="x-holo__hint">SWIPE TO SPIN · TAP OUTSIDE TO CLOSE</p></div>
+
     <div class="x-splash" id="x-splash" role="dialog" aria-modal="true" aria-label="Welcome to GEARVAULT">
       <img class="x-splash__logo" src="logo_white.png" alt="GEARVAULT" />
       <p class="x-splash__cap" aria-label="2,222 Weapons · Robinhood Chain"><span aria-hidden="true" style="--i:0">2</span><span aria-hidden="true" style="--i:1">,</span><span aria-hidden="true" style="--i:2">2</span><span aria-hidden="true" style="--i:3">2</span><span aria-hidden="true" style="--i:4">2</span><span aria-hidden="true" style="--i:5"> </span><span aria-hidden="true" style="--i:6">W</span><span aria-hidden="true" style="--i:7">e</span><span aria-hidden="true" style="--i:8">a</span><span aria-hidden="true" style="--i:9">p</span><span aria-hidden="true" style="--i:10">o</span><span aria-hidden="true" style="--i:11">n</span><span aria-hidden="true" style="--i:12">s</span><span aria-hidden="true" style="--i:13"> </span><span aria-hidden="true" style="--i:14">·</span><span aria-hidden="true" style="--i:15"> </span><span aria-hidden="true" style="--i:16">R</span><span aria-hidden="true" style="--i:17">o</span><span aria-hidden="true" style="--i:18">b</span><span aria-hidden="true" style="--i:19">i</span><span aria-hidden="true" style="--i:20">n</span><span aria-hidden="true" style="--i:21">h</span><span aria-hidden="true" style="--i:22">o</span><span aria-hidden="true" style="--i:23">o</span><span aria-hidden="true" style="--i:24">d</span><span aria-hidden="true" style="--i:25"> </span><span aria-hidden="true" style="--i:26">C</span><span aria-hidden="true" style="--i:27">h</span><span aria-hidden="true" style="--i:28">a</span><span aria-hidden="true" style="--i:29">i</span><span aria-hidden="true" style="--i:30">n</span></p>
@@ -969,126 +1016,66 @@
               </svg>
             </div>
 
-            <div class="x-hero__art">
-              <img src="logo_white.png" alt="GEARVAULT" width="684" height="525" decoding="async" />
-            </div>
-
             <dl class="x-stats">
               <div><dt>Weapons</dt><dd>2,222</dd></div>
               <div><dt>Types</dt><dd>22</dd></div>
               <div><dt>Skins</dt><dd>12</dd></div>
             </dl>
 
-            <div class="x-fan is-dealing" data-fan>
-              <div class="x-fan__float">
-                <button class="x-fan__card" type="button" style="--i: 0" data-file="card_512.jpg" aria-label="Farsight, Woodland skin, Common"><img width="800" height="1120" decoding="async" src="card_512.jpg" alt="" /></button>
-                <button class="x-fan__card" type="button" style="--i: 1" data-file="card_387.jpg" aria-label="Cyclone, Teal skin, Rare"><img width="800" height="1120" decoding="async" src="card_387.jpg" alt="" /></button>
-                <button class="x-fan__card" type="button" style="--i: 2" data-file="card_1939.jpg" aria-label="Rustbucket, One of One skin, Legendary"><img width="800" height="1120" decoding="async" src="card_1939.jpg" alt="" /></button>
-                <button class="x-fan__card" type="button" style="--i: 3" data-file="card_478.jpg" aria-label="Thunderclap, Lava skin, Epic"><img width="800" height="1120" decoding="async" src="card_478.jpg" alt="" /></button>
-                <button class="x-fan__card" type="button" style="--i: 4" data-file="card_973.jpg" aria-label="Phantom, Diamond skin, Legendary"><img width="800" height="1120" decoding="async" src="card_973.jpg" alt="" /></button>
-              </div>
-            </div>
+            <div class="x-mq" aria-label="GEARVAULT cards"><div class="x-mq__row"><div class="x-mq__track"><button class="x-mq__c" type="button" data-holo="card_1283_c.webp" aria-label="View card"><img src="card_1283_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1565_c.webp" aria-label="View card"><img src="card_1565_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1835_c.webp" aria-label="View card"><img src="card_1835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1923_c.webp" aria-label="View card"><img src="card_1923_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1926_c.webp" aria-label="View card"><img src="card_1926_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1935_c.webp" aria-label="View card"><img src="card_1935_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1939_c.webp" aria-label="View card"><img src="card_1939_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1944_c.webp" aria-label="View card"><img src="card_1944_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_2159_c.webp" aria-label="View card"><img src="card_2159_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_268_c.webp" aria-label="View card"><img src="card_268_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_349_c.webp" aria-label="View card"><img src="card_349_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_387_c.webp" aria-label="View card"><img src="card_387_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_475_c.webp" aria-label="View card"><img src="card_475_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_478_c.webp" aria-label="View card"><img src="card_478_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_487_c.webp" aria-label="View card"><img src="card_487_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_512_c.webp" aria-label="View card"><img src="card_512_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_678_c.webp" aria-label="View card"><img src="card_678_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_725_c.webp" aria-label="View card"><img src="card_725_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_743_c.webp" aria-label="View card"><img src="card_743_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_773_c.webp" aria-label="View card"><img src="card_773_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_835_c.webp" aria-label="View card"><img src="card_835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_973_c.webp" aria-label="View card"><img src="card_973_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1283_c.webp" aria-label="View card"><img src="card_1283_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1565_c.webp" aria-label="View card"><img src="card_1565_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1835_c.webp" aria-label="View card"><img src="card_1835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1923_c.webp" aria-label="View card"><img src="card_1923_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1926_c.webp" aria-label="View card"><img src="card_1926_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1935_c.webp" aria-label="View card"><img src="card_1935_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1939_c.webp" aria-label="View card"><img src="card_1939_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1944_c.webp" aria-label="View card"><img src="card_1944_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_2159_c.webp" aria-label="View card"><img src="card_2159_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_268_c.webp" aria-label="View card"><img src="card_268_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_349_c.webp" aria-label="View card"><img src="card_349_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_387_c.webp" aria-label="View card"><img src="card_387_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_475_c.webp" aria-label="View card"><img src="card_475_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_478_c.webp" aria-label="View card"><img src="card_478_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_487_c.webp" aria-label="View card"><img src="card_487_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_512_c.webp" aria-label="View card"><img src="card_512_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_678_c.webp" aria-label="View card"><img src="card_678_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_725_c.webp" aria-label="View card"><img src="card_725_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_743_c.webp" aria-label="View card"><img src="card_743_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_773_c.webp" aria-label="View card"><img src="card_773_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_835_c.webp" aria-label="View card"><img src="card_835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_973_c.webp" aria-label="View card"><img src="card_973_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button></div></div><div class="x-mq__row x-mq__row--rev"><div class="x-mq__track"><button class="x-mq__c" type="button" data-holo="card_349_c.webp" aria-label="View card"><img src="card_349_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_268_c.webp" aria-label="View card"><img src="card_268_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_2159_c.webp" aria-label="View card"><img src="card_2159_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1944_c.webp" aria-label="View card"><img src="card_1944_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1939_c.webp" aria-label="View card"><img src="card_1939_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1935_c.webp" aria-label="View card"><img src="card_1935_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1926_c.webp" aria-label="View card"><img src="card_1926_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1923_c.webp" aria-label="View card"><img src="card_1923_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1835_c.webp" aria-label="View card"><img src="card_1835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1565_c.webp" aria-label="View card"><img src="card_1565_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1283_c.webp" aria-label="View card"><img src="card_1283_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_973_c.webp" aria-label="View card"><img src="card_973_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_835_c.webp" aria-label="View card"><img src="card_835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_773_c.webp" aria-label="View card"><img src="card_773_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_743_c.webp" aria-label="View card"><img src="card_743_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_725_c.webp" aria-label="View card"><img src="card_725_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_678_c.webp" aria-label="View card"><img src="card_678_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_512_c.webp" aria-label="View card"><img src="card_512_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_487_c.webp" aria-label="View card"><img src="card_487_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_478_c.webp" aria-label="View card"><img src="card_478_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_475_c.webp" aria-label="View card"><img src="card_475_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_387_c.webp" aria-label="View card"><img src="card_387_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_349_c.webp" aria-label="View card"><img src="card_349_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_268_c.webp" aria-label="View card"><img src="card_268_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_2159_c.webp" aria-label="View card"><img src="card_2159_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1944_c.webp" aria-label="View card"><img src="card_1944_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1939_c.webp" aria-label="View card"><img src="card_1939_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1935_c.webp" aria-label="View card"><img src="card_1935_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1926_c.webp" aria-label="View card"><img src="card_1926_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1923_c.webp" aria-label="View card"><img src="card_1923_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1835_c.webp" aria-label="View card"><img src="card_1835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1565_c.webp" aria-label="View card"><img src="card_1565_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_1283_c.webp" aria-label="View card"><img src="card_1283_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_973_c.webp" aria-label="View card"><img src="card_973_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_835_c.webp" aria-label="View card"><img src="card_835_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_773_c.webp" aria-label="View card"><img src="card_773_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_743_c.webp" aria-label="View card"><img src="card_743_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_725_c.webp" aria-label="View card"><img src="card_725_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_678_c.webp" aria-label="View card"><img src="card_678_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_512_c.webp" aria-label="View card"><img src="card_512_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_487_c.webp" aria-label="View card"><img src="card_487_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_478_c.webp" aria-label="View card"><img src="card_478_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_475_c.webp" aria-label="View card"><img src="card_475_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button><button class="x-mq__c" type="button" data-holo="card_387_c.webp" aria-label="View card"><img src="card_387_c.webp" alt="" loading="lazy" decoding="async" width="469" height="683"></button></div></div></div>
 
             <p class="x-hero__tag">2,222 blocky 3D weapon cards. 22 types, 12 skins, built on Robinhood Chain.</p>
           </div>
         </section>
 
-        <section class="x-sec">
+        <section class="x-sec x-about">
           <div class="x-wrap">
-            <div class="x-drops__head">
-              <div class="x-head">
-                <p class="x-eyebrow">Featured</p>
-                <h2>Drops</h2>
-              </div>
-              <div class="x-drops__side">
-                <p>The rarest pulls in the vault. Legendary and Epic cards land at mint; price and date still to be announced.</p>
-                <div class="x-drops__nav">
-                  <button class="x-sq" type="button" data-drops="-1" aria-label="Previous drops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
-                  <button class="x-sq x-sq--fill" type="button" data-drops="1" aria-label="Next drops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
-                </div>
-              </div>
+            <div class="x-head">
+              <p class="x-eyebrow">About</p>
+              <h2>What is GEARVAULT</h2>
+              <p class="x-sub">A collection of 2,222 3D pixel weapon cards on Robinhood Chain. Every card holds one weapon with its own rarity and stats.</p>
             </div>
-            <div class="x-track" data-track>
-              <article class="x-drop">
-                <div class="x-drop__tile">
-                  <div class="x-drop__panel">
-                    <div class="x-drop__top"><span class="x-drop__tag is-legendary">Legendary</span><span class="x-drop__when"><small>Mint in</small>TBA</span></div>
-                    <div class="x-drop__img"><img width="800" height="1120" decoding="async" src="card_973.jpg" alt="Phantom, Diamond skin" loading="lazy" /><span class="x-drop__price">Price TBA</span></div>
-                  </div>
-                  <h3>Phantom <small>Diamond</small></h3>
-                </div>
-                <button class="x-cap" type="button" disabled><span class="x-cap__title">Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
-              </article>
-              <article class="x-drop">
-                <div class="x-drop__tile">
-                  <div class="x-drop__panel">
-                    <div class="x-drop__top"><span class="x-drop__tag is-legendary">Legendary</span><span class="x-drop__when"><small>Mint in</small>TBA</span></div>
-                    <div class="x-drop__img"><img width="800" height="1120" decoding="async" src="card_1926.jpg" alt="Bulwark, Royal Gold skin" loading="lazy" /><span class="x-drop__price">Price TBA</span></div>
-                  </div>
-                  <h3>Bulwark <small>Royal Gold</small></h3>
-                </div>
-                <button class="x-cap" type="button" disabled><span class="x-cap__title">Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
-              </article>
-              <article class="x-drop">
-                <div class="x-drop__tile">
-                  <div class="x-drop__panel">
-                    <div class="x-drop__top"><span class="x-drop__tag is-legendary">Legendary</span><span class="x-drop__when"><small>Mint in</small>TBA</span></div>
-                    <div class="x-drop__img"><img width="800" height="1120" decoding="async" src="card_1939.jpg" alt="Rustbucket, One of One skin" loading="lazy" /><span class="x-drop__price">Price TBA</span></div>
-                  </div>
-                  <h3>Rustbucket <small>One of One</small></h3>
-                </div>
-                <button class="x-cap" type="button" disabled><span class="x-cap__title">Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
-              </article>
-              <article class="x-drop">
-                <div class="x-drop__tile">
-                  <div class="x-drop__panel">
-                    <div class="x-drop__top"><span class="x-drop__tag is-legendary">Legendary</span><span class="x-drop__when"><small>Mint in</small>TBA</span></div>
-                    <div class="x-drop__img"><img width="800" height="1120" decoding="async" src="card_475.jpg" alt="Outlaw, Diamond skin" loading="lazy" /><span class="x-drop__price">Price TBA</span></div>
-                  </div>
-                  <h3>Outlaw <small>Diamond</small></h3>
-                </div>
-                <button class="x-cap" type="button" disabled><span class="x-cap__title">Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
-              </article>
-              <article class="x-drop">
-                <div class="x-drop__tile">
-                  <div class="x-drop__panel">
-                    <div class="x-drop__top"><span class="x-drop__tag is-epic">Epic</span><span class="x-drop__when"><small>Mint in</small>TBA</span></div>
-                    <div class="x-drop__img"><img width="800" height="1120" decoding="async" src="card_487.jpg" alt="Nova, Frost Tech skin" loading="lazy" /><span class="x-drop__price">Price TBA</span></div>
-                  </div>
-                  <h3>Nova <small>Frost Tech</small></h3>
-                </div>
-                <button class="x-cap" type="button" disabled><span class="x-cap__title">Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
-              </article>
-              <article class="x-drop">
-                <div class="x-drop__tile">
-                  <div class="x-drop__panel">
-                    <div class="x-drop__top"><span class="x-drop__tag is-epic">Epic</span><span class="x-drop__when"><small>Mint in</small>TBA</span></div>
-                    <div class="x-drop__img"><img width="800" height="1120" decoding="async" src="card_773.jpg" alt="Skybreaker, Frost Tech skin" loading="lazy" /><span class="x-drop__price">Price TBA</span></div>
-                  </div>
-                  <h3>Skybreaker <small>Frost Tech</small></h3>
-                </div>
-                <button class="x-cap" type="button" disabled><span class="x-cap__title">Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
-              </article>
-              <article class="x-drop">
-                <div class="x-drop__tile">
-                  <div class="x-drop__panel">
-                    <div class="x-drop__top"><span class="x-drop__tag is-epic">Epic</span><span class="x-drop__when"><small>Mint in</small>TBA</span></div>
-                    <div class="x-drop__img"><img width="800" height="1120" decoding="async" src="card_268.jpg" alt="Whiteout, Lava skin" loading="lazy" /><span class="x-drop__price">Price TBA</span></div>
-                  </div>
-                  <h3>Whiteout <small>Lava</small></h3>
-                </div>
-                <button class="x-cap" type="button" disabled><span class="x-cap__title">Mint · soon</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></button>
-              </article>
+            <div class="x-facts">
+              <div class="x-fact"><b>2,222</b><span>Cards</span></div>
+              <div class="x-fact"><b>22</b><span>Weapon types</span></div>
+              <div class="x-fact"><b>12</b><span>Skins</span></div>
+              <div class="x-fact"><b>5</b><span>Stats per card</span></div>
+            </div>
+            <p class="x-stats-line">Damage · Fire Rate · Range · Accuracy · Mobility</p>
+          </div>
+        </section>
+
+        <section class="x-sec x-about">
+          <div class="x-wrap">
+            <div class="x-head">
+              <p class="x-eyebrow">Rarity</p>
+              <h2>Five tiers</h2>
+            </div>
+            <div class="x-tiers">
+              <div class="x-tier" style="--c:#b8bcb3"><i></i><b>Common</b></div>
+              <div class="x-tier" style="--c:#4aa3ff"><i></i><b>Rare</b></div>
+              <div class="x-tier" style="--c:#b06bff"><i></i><b>Epic</b></div>
+              <div class="x-tier" style="--c:#ffc83d"><i></i><b>Legendary</b></div>
+              <div class="x-tier" style="--c:#ccff00"><i></i><b>One of One</b></div>
             </div>
           </div>
         </section>
 
-        <section class="x-sec">
-          <div class="x-wrap x-strip">
-            <img src="banner.jpg" alt="GEARVAULT weapon cards lined up" loading="lazy" />
-            <p>Every card is a <em>weapon</em>. <span>Every weapon has a story.</span></p>
+        <section class="x-sec x-about">
+          <div class="x-wrap">
+            <div class="x-head">
+              <p class="x-eyebrow">Roadmap</p>
+              <h2>The road ahead</h2>
+            </div>
+            <ol class="x-road">
+              <li class="is-done"><span class="x-road__n">01</span><div><b>Build the vault</b><p>2,222 cards crafted, wallet checker and Vault Crate live, community allowlist filled.</p></div></li>
+              <li class="is-now"><span class="x-road__n">02</span><div><b>Mint</b><p>Phased mint on OpenSea: Vault, OG and Holder, GTD, FCFS, then Public.</p></div></li>
+              <li><span class="x-road__n">03</span><div><b>Reveal</b><p>Sealed Gear cards open to show each weapon, its rarity and stats.</p></div></li>
+              <li><span class="x-road__n">04</span><div><b>Holders first</b><p>Next steps for holders are shared on X as they are ready.</p></div></li>
+            </ol>
           </div>
         </section>
+
         </div>
         </div>
 
@@ -1268,7 +1255,7 @@
                 <div class="x-supply__row"><span>Minted</span><b><span data-minted>0</span> / 2,222</b></div>
                 <div class="x-bar-track" role="progressbar" aria-label="Minted" aria-valuemin="0" aria-valuemax="2222" aria-valuenow="0"><div class="x-bar-fill" data-supply-fill></div></div>
               </div>
-              <style>.x-mint .x-phases li,.x-mint .x-supply__row,.x-mint .x-facts dd,.x-mint .x-mint__note{color:#f2f4ef}.x-mint .x-facts dt{color:rgba(242,244,239,.55)}.x-mint .x-phases li b{color:#c6f432}.x-panel.x-mint{border-radius:26px}.x-mint .x-status{white-space:nowrap;font-size:13px;border-radius:999px;padding-left:14px;padding-right:16px}.x-mint .x-cap{border-radius:999px;padding-left:22px}.x-mint .x-cap .x-cap__go{border-radius:50%}.x-mint .x-bar-track,.x-mint .x-bar-fill{border-radius:999px}.x-mint .x-phases li{border-radius:16px!important}.x-mint .x-facts>div{border-radius:14px}</style><ol class="x-phases" data-phases style="list-style:none;display:grid;gap:8px;margin:0;padding:0"></ol>
+              <style>.x-mint .x-phases li,.x-mint .x-supply__row,.x-mint .x-facts dd,.x-mint .x-mint__note{color:#f2f4ef}.x-mint .x-facts dt{color:rgba(242,244,239,.55)}.x-mint .x-phases li b{color:#c6f432}.x-panel.x-mint{border-radius:26px}.x-mint .x-status{white-space:nowrap;font-size:13px;border-radius:999px;padding-left:14px;padding-right:16px}.x-mint .x-cap{border-radius:999px;padding-left:22px}.x-mint .x-cap .x-cap__go{border-radius:50%}.x-mint .x-bar-track,.x-mint .x-bar-fill{border-radius:999px}.x-mint .x-phases li{border-radius:16px!important}.x-mint .x-facts>div{border-radius:14px}</style><ol class="x-phases" data-phases style="display:none"></ol>
               <div class="x-mint__act">
                 <a class="x-cap x-cap--main" href="https://opensea.io/collection/gearvault-481820309" target="_blank" rel="noopener"><span class="x-cap__title">Mint on OpenSea</span><span class="x-cap__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6" /></svg></span></a>
               </div>
@@ -1861,6 +1848,114 @@
             wasOn = on;
           }).observe(homeView, { attributes: true, attributeFilter: ["class"] });
         }
+
+        /* home rise-in: play when Home opens and when the splash closes */
+        (function () {
+          var hv = $('[data-view="home"]'); if (!hv || reduced) return;
+          function rise() {
+            if (!hv.animate) return;
+            var items = [[".x-hero__title", 50], [".x-hero__ctas", 180], [".x-stats > div:nth-child(1)", 300], [".x-stats > div:nth-child(2)", 380], [".x-stats > div:nth-child(3)", 460], [".x-mq", 540], [".x-hero__tag", 680]];
+            items.forEach(function (it) { hv.querySelectorAll(it[0]).forEach(function (el) {
+              el.animate([{ translate: "0 80px", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 950, delay: it[1], easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+            }); });
+          }
+          var on0 = hv.classList.contains("is-active");
+          new MutationObserver(function () { var on = hv.classList.contains("is-active"); if (on && !on0) rise(); on0 = on; }).observe(hv, { attributes: true, attributeFilter: ["class"] });
+          var root = document.documentElement, spl = root.classList.contains("x-splashing");
+          if (!spl) rise();
+          new MutationObserver(function () { var now = root.classList.contains("x-splashing"); if (spl && !now && hv.classList.contains("is-active")) rise(); spl = now; }).observe(root, { attributes: true, attributeFilter: ["class"] });
+        })();
+
+
+        /* card rows: GPU transform glide, swipe/drag with momentum, seamless loop */
+        (function () {
+          var rows = [].slice.call(document.querySelectorAll(".x-mq__row")); if (!rows.length) return;
+          var states = rows.map(function (row, i) {
+            var tr = row.querySelector(".x-mq__track");
+            var st = { row: row, tr: tr, dir: i % 2 ? -1 : 1, off: 0, half: 0, v: 0, drag: null, moved: false, hold: 0 };
+            function measure() { var h = tr.scrollWidth / 2; if (h > 0) { if (!st.half && st.dir < 0) st.off = h * 0.5; st.half = h; } }
+            measure(); if (window.ResizeObserver) new ResizeObserver(measure).observe(tr); window.addEventListener("load", measure);
+            function start(x, y) { st.drag = { x: x, y: y, o: st.off, lx: x, t: performance.now(), axis: 0 }; st.v = 0; st.moved = false; }
+            function move(x, y, e) { var d = st.drag; if (!d) return; var dx = x - d.x, dy = y - d.y;
+              if (!d.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; d.axis = Math.abs(dx) > Math.abs(dy) ? 1 : 2; }
+              if (d.axis !== 1) { st.drag = null; return; }
+              if (e && e.cancelable) e.preventDefault();
+              st.moved = true; row.classList.add("is-drag"); var now = performance.now();
+              st.off = d.o - dx; st.v = -(x - d.lx) / Math.max(1, now - d.t) * 16; d.lx = x; d.t = now; }
+            function end() { if (!st.drag && !st.moved) return; st.drag = null; row.classList.remove("is-drag"); st.hold = performance.now() + 1800; }
+            row.addEventListener("touchstart", function (e) { var t = e.touches[0]; start(t.clientX, t.clientY); }, { passive: true });
+            row.addEventListener("touchmove", function (e) { var t = e.touches[0]; move(t.clientX, t.clientY, e); }, { passive: false });
+            row.addEventListener("touchend", end, { passive: true }); row.addEventListener("touchcancel", end, { passive: true });
+            row.addEventListener("mousedown", function (e) { start(e.clientX, e.clientY); e.preventDefault(); });
+            window.addEventListener("mousemove", function (e) { if (st.drag) move(e.clientX, e.clientY, null); });
+            window.addEventListener("mouseup", end);
+            row.addEventListener("click", function (e) { if (st.moved) { e.stopPropagation(); e.preventDefault(); st.moved = false; } }, true);
+            return st;
+          });
+          var last = 0;
+          (function tick(t) { var dt = last ? Math.min(40, t - last) : 16; last = t;
+            if (window.__gvHolo) { requestAnimationFrame(tick); return; }
+            states.forEach(function (st) { if (!st.half) return;
+              if (!st.drag) {
+                if (Math.abs(st.v) > 0.05) { st.off += st.v * dt / 16; st.v *= Math.pow(0.94, dt / 16); }
+                else if (!reduced && t > st.hold) { st.off += st.dir * dt * 0.035; }
+              }
+              st.off = ((st.off % st.half) + st.half) % st.half;
+              st.tr.style.transform = "translate3d(" + (-st.off).toFixed(2) + "px,0,0)";
+            });
+            requestAnimationFrame(tick); })(0);
+        })();
+        /* strip reflection: thin sheen on every card, shifts with its position on screen + phone tilt */
+        (function () {
+          var mq = document.querySelector(".x-mq"); if (!mq || reduced) return;
+          var cards = [].slice.call(mq.querySelectorAll(".x-mq__c")), tilt = 0, tiltT = 0, vw = window.innerWidth;
+          window.addEventListener("resize", function () { vw = window.innerWidth; });
+          window.addEventListener("deviceorientation", function (e) { if (e.gamma != null) tiltT = Math.max(-30, Math.min(30, e.gamma)); });
+          (function tick() {
+            if (window.__gvHolo) { requestAnimationFrame(tick); return; }
+            tilt += (tiltT - tilt) * 0.1;
+            var r0 = mq.getBoundingClientRect();
+            if (r0.bottom > 0 && r0.top < window.innerHeight) {
+              for (var i = 0; i < cards.length; i++) { var r = cards[i].getBoundingClientRect(); if (r.right < 0 || r.left > vw) continue;
+                var x = (r.left + r.width / 2) / vw; cards[i].style.setProperty("--gx", (100 - x * 100 - tilt * 1.5).toFixed(1) + "%"); }
+            }
+            requestAnimationFrame(tick);
+          })();
+        })();
+        /* 3D card viewer: front + back, swipe to spin 360, reflection follows the angle */
+        (function () {
+          var m = $("[data-holo-modal]"), card = $("[data-holo-card]"), img = $("[data-holo-img]"); if (!m) return;
+          var ry = 0, rx = 0, vy = 0, drag = null, open_ = false, last = 0, gx = 0, gy = 0, idleAt = 0;
+          var shines = [].slice.call(m.querySelectorAll(".x-holo__shine")), glares = [].slice.call(m.querySelectorAll(".x-holo__glare"));
+          function apply() {
+            var Y = ry + gx, X = rx + gy;
+            card.style.transform = "rotateX(" + X.toFixed(2) + "deg) rotateY(" + Y.toFixed(2) + "deg)";
+            var a = ((Y % 360) + 360) % 360; var local = (a > 90 && a < 270) ? a - 180 : (a > 180 ? a - 360 : a);
+            var k = Math.max(-1, Math.min(1, local / 55)), j = Math.max(-1, Math.min(1, X / 30));
+            var op = Math.min(1, 0.35 + Math.abs(local) / 50 + Math.abs(vy) / 8).toFixed(2);
+            for (var i = 0; i < shines.length; i++) { var sg = i ? -1 : 1;
+              shines[i].style.transform = "translate3d(" + (-k * sg * 28).toFixed(2) + "%,0,0)"; shines[i].style.opacity = op;
+              glares[i].style.transform = "translate3d(" + (k * sg * 30).toFixed(2) + "%," + (-j * 30).toFixed(2) + "%,0)"; glares[i].style.opacity = op; }
+          }
+          function loop(t) { if (!open_) return; var dt = Math.min(40, t - (last || t)); last = t;
+            if (!drag) { if (Math.abs(vy) > 0.02) { ry += vy * dt / 16; vy *= Math.pow(0.95, dt / 16); }
+              else if (!reduced && t > idleAt) { ry += dt * 0.02; }
+              rx += (0 - rx) * 0.06; }
+            apply(); requestAnimationFrame(loop); }
+          card.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, ry: ry, rx: rx, t: performance.now(), lx: e.clientX }; vy = 0; card.classList.add("is-live"); try { card.setPointerCapture(e.pointerId); } catch (er) {} });
+          card.addEventListener("pointermove", function (e) { if (!drag) return; var now = performance.now();
+            ry = drag.ry + (e.clientX - drag.x) * 0.7; rx = Math.max(-25, Math.min(25, drag.rx - (e.clientY - drag.y) * 0.3));
+            vy = (e.clientX - drag.lx) * 0.7 * 16 / Math.max(8, now - drag.t); drag.lx = e.clientX; drag.t = now; });
+          function up() { if (!drag) return; drag = null; card.classList.remove("is-live"); idleAt = performance.now() + 2500; }
+          card.addEventListener("pointerup", up); card.addEventListener("pointercancel", up);
+          window.addEventListener("deviceorientation", function (e) { if (!open_ || e.gamma == null) return; gx += (Math.max(-30, Math.min(30, e.gamma)) * 0.8 - gx) * 0.2; gy += (Math.max(-20, Math.min(20, (e.beta || 40) - 40)) * -0.5 - gy) * 0.2; });
+          function open(src) { window.__gvHolo = true; img.src = src; if (img.decode) img.decode().catch(function () {}); ry = -18; rx = 0; vy = 0; gx = gy = 0; idleAt = performance.now() + 900; m.classList.add("is-open"); m.setAttribute("aria-hidden", "false"); open_ = true; last = 0; requestAnimationFrame(loop);
+            try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") DeviceOrientationEvent.requestPermission().catch(function () {}); } catch (e) {} }
+          function close() { m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true"); open_ = false; window.__gvHolo = false; }
+          document.addEventListener("click", function (e) { var b = e.target.closest("[data-holo]"); if (b) { e.preventDefault(); open(b.getAttribute("data-holo")); } });
+          m.addEventListener("click", function (e) { if (!e.target.closest("[data-holo-card]")) close(); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+        })();
         lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest("[data-lb-close]")) closeLb(); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
       })();
@@ -1947,14 +2042,15 @@
     <script>
       /* ---- featured drops carousel + active nav ---- */
       (function () {
+        var reducedMo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var track = document.querySelector("[data-track]");
+        if (track) (function () {
         var prev = document.querySelector('[data-drops="-1"]'), next = document.querySelector('[data-drops="1"]');
         function step() {
           var card = track.querySelector(".x-drop");
           return card ? card.getBoundingClientRect().width + 18 : 280;
         }
         function sync() {}
-        var reducedMo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var pending = null, settleT = null;
         function settle() {
           clearTimeout(settleT);
@@ -1992,6 +2088,7 @@
         track.addEventListener("scroll", sync, { passive: true });
         window.addEventListener("resize", sync);
         sync();
+        })();
 
         var links = Array.prototype.slice.call(document.querySelectorAll(".x-bar__nav a"));
         var navEl = document.querySelector(".x-bar__nav");
@@ -2328,5 +2425,5 @@
       })();
     </script>
 
-  </body>
+</body>
 </html>
