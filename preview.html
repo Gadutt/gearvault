@@ -1470,13 +1470,13 @@
           var RPC = "https://rpc.mainnet.chain.robinhood.com", CA = "0xe48d1bbf28afb85550f4f19b3e7ac0a32c2b715a";
           var TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", ZERO = "0x0000000000000000000000000000000000000000";
           var HIDE = ["0xdaf69b7d964fa2f3f244c63949120c1d08ff3869"]; /* team vault wallet mints are not listed */
-          var START = 125000000, SPAN = 9900000, list = box.querySelector("[data-act-list]"), filter = "all", groups = [], txCache = {}, blkCache = {};
+          var START = 125000000, SPAN = 9900000, list = box.querySelector("[data-act-list]"), filter = "all", groups = [], txCache = {}, blkCache = {}, rcCache = {}, SD_TOPIC = "0xe90cf9cc0a552cf52ea6ff74ece0f1c8ae8cc9ad630d3181f55ac43ca076b7d6";
           var id = 0;
           function rpc(m, p) { return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method: m, params: p }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw j.error; return j.result; }); }
           function addr(t) { return "0x" + t.slice(-40); }
           function short(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
           function ago(ts) { var s = Math.max(1, Math.floor(Date.now() / 1000 - ts)); if (s < 60) return s + "s ago"; if (s < 3600) return Math.floor(s / 60) + "m ago"; if (s < 86400) return Math.floor(s / 3600) + "h ago"; return Math.floor(s / 86400) + "d ago"; }
-          function eth(wei) { var v = Number(BigInt(wei)) / 1e18; if (!v) return "Free"; return (v < 0.001 ? v.toPrecision(2) : v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")) + " ETH"; }
+          function eth(wei) { var v = Number(BigInt(wei)) / 1e18; if (!v) return "Free"; return (v < 0.001 ? String(Number(v.toPrecision(3))) : v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")) + " ETH"; }
           function getLogs(head) {
             var calls = [];
             for (var f = START; f <= head; f += SPAN) calls.push(rpc("eth_getLogs", [{ address: CA, fromBlock: "0x" + f.toString(16), toBlock: "0x" + Math.min(head, f + SPAN - 1).toString(16), topics: [TOPIC] }]));
@@ -1511,7 +1511,18 @@
                 return Promise.all([pt, pb]).then(function (r) {
                   var t = r[0], b = r[1]; g.ts = b ? parseInt(b.timestamp, 16) : 0; g.value = t ? t.value : null;
                   if (g.kind === "xfer" && t && BigInt(t.value) > 0n) g.kind = "sale";
-                  return g;
+                  if (g.kind !== "mint") return g;
+                  /* mint price from SeaDrop's SeaDropMint event (smart-wallet mints send tx value 0) */
+                  var pr = rcCache[g.tx] ? Promise.resolve(rcCache[g.tx]) : rpc("eth_getTransactionReceipt", [g.tx]).then(function (x) { rcCache[g.tx] = x; return x; });
+                  return pr.then(function (rc) {
+                    var sum = 0n, hit = false;
+                    (rc && rc.logs || []).forEach(function (l) {
+                      if (l.topics[0] !== SD_TOPIC || addr(l.topics[1]) !== CA || addr(l.topics[2]) !== g.to) return;
+                      var d = l.data.slice(2); sum += BigInt("0x" + d.slice(64, 128)) * BigInt("0x" + d.slice(128, 192)); hit = true;
+                    });
+                    if (hit) g.value = "0x" + sum.toString(16);
+                    return g;
+                  }).catch(function () { return g; });
                 }).catch(function () { return g; });
               })).then(function (gs) { groups = gs; render(); });
             }).catch(function () { if (!groups.length) list.innerHTML = '<li class="x-act__empty">Activity is loading slowly. Try again in a moment.</li>'; });
