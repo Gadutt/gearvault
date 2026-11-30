@@ -834,7 +834,7 @@
       .x-tiers { display: grid; gap: 8px; }
       .x-tier { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 8px 24px rgb(0 0 0 / .25); }
       .x-tier i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
-      .x-tier b { font-weight: 700; color: var(--c); }
+      .x-tier b { font-weight: 700; color: var(--c); } .x-tier--oo { margin-left: 22px; border-style: dashed; } .x-tier--oo b { white-space: nowrap; } .x-tier--oo small { margin-left: auto; font-size: 12px; color: var(--text-secondary); text-align: right; }
       .x-road { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
       .x-road li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 0 0 22px; position: relative; }
       .x-road li::before { content: ""; position: absolute; left: 21px; top: 40px; bottom: 0; width: 2px; background: rgb(255 255 255 / .1); }
@@ -1054,14 +1054,14 @@
           <div class="x-wrap">
             <div class="x-head">
               <p class="x-eyebrow">Rarity</p>
-              <h2>Five tiers</h2>
+              <h2>Four tiers</h2>
             </div>
             <div class="x-tiers">
               <div class="x-tier" style="--c:#b8bcb3"><i></i><b>Common</b></div>
               <div class="x-tier" style="--c:#4aa3ff"><i></i><b>Rare</b></div>
               <div class="x-tier" style="--c:#b06bff"><i></i><b>Epic</b></div>
               <div class="x-tier" style="--c:#ffc83d"><i></i><b>Legendary</b></div>
-              <div class="x-tier" style="--c:#ccff00"><i></i><b>One of One</b></div>
+              <div class="x-tier x-tier--oo" style="--c:#ccff00"><i></i><b>One of One</b><small>22 limited cards within Legendary</small></div>
             </div>
           </div>
         </section>
