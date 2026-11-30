@@ -292,7 +292,7 @@
       .x-panel { background: var(--x-panel); border: 1px solid var(--x-line); border-radius: var(--r-l); padding: clamp(20px, 4vw, 32px); }
       .x-mint { max-width: 600px; margin: 0 auto; display: grid; gap: 22px; position: relative; overflow: hidden; }
       .x-mint::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--x-lime); }
-      .x-mint__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .x-mint__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .x-mint { grid-template-columns: minmax(0, 1fr); } .x-mint__top { flex-wrap: wrap; justify-content: center; row-gap: 8px; } .x-mint__top .x-status { max-width: 100%; white-space: normal !important; text-align: center; line-height: 1.35; font-size: 11px; letter-spacing: .1em; height: auto; padding-block: 8px; } .x-mint__top [data-phase-timer] { width: 100%; text-align: center; }
       .x-status {
         display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px; border-radius: var(--r-pill);
         border: 1px solid color-mix(in srgb, var(--x-lime) 55%, transparent);
