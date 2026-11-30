@@ -818,16 +818,21 @@
 
 
 
+
+      /* site-wide glass background: pre-blurred armory image, fixed layer (no live blur, keeps phones smooth) */
+      html { background: #050605; } body { background: transparent !important; }
+      body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background: radial-gradient(120% 80% at 50% 0%, rgb(204 255 0 / .06), transparent 60%), linear-gradient(rgb(5 6 5 / .1), rgb(5 6 5 / .45)), url("bg_armory_blur.jpg") center / cover no-repeat; }
       /* about / rarity / roadmap */
       .x-about { padding-block: clamp(36px, 7vw, 72px); }
-      .x-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      @media (min-width: 720px) { .x-facts { grid-template-columns: repeat(4, 1fr); } }
-      .x-fact { padding: 18px 16px; border-radius: 16px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .08); display: grid; gap: 4px; }
+      .x-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      @media (min-width: 720px) { .x-kpis { grid-template-columns: repeat(4, 1fr); } }
+      .x-fact { padding: 18px 18px; border-radius: 16px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 8px 24px rgb(0 0 0 / .25); display: grid; gap: 4px; }
       .x-fact b { font-size: clamp(26px, 7vw, 36px); line-height: 1; color: var(--x-lime); font-weight: 800; }
       .x-fact span { font-size: 13px; color: var(--text-secondary); }
       .x-stats-line { margin-top: 14px; font-size: 13px; letter-spacing: .04em; color: var(--text-secondary); }
       .x-tiers { display: grid; gap: 8px; }
-      .x-tier { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .08); }
+      .x-tier { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 8px 24px rgb(0 0 0 / .25); }
       .x-tier i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
       .x-tier b { font-weight: 700; color: var(--c); }
       .x-road { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
@@ -1035,7 +1040,7 @@
               <h2>What is GEARVAULT</h2>
               <p class="x-sub">A collection of 2,222 3D pixel weapon cards on Robinhood Chain. Every card holds one weapon with its own rarity and stats.</p>
             </div>
-            <div class="x-facts">
+            <div class="x-kpis">
               <div class="x-fact"><b>2,222</b><span>Cards</span></div>
               <div class="x-fact"><b>22</b><span>Weapon types</span></div>
               <div class="x-fact"><b>12</b><span>Skins</span></div>
