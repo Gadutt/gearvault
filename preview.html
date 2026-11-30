@@ -823,6 +823,29 @@
       html { background: #050605; } body { background: transparent !important; }
       body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
         background: radial-gradient(120% 80% at 50% 0%, rgb(204 255 0 / .06), transparent 60%), linear-gradient(rgb(5 6 5 / .1), rgb(5 6 5 / .45)), url("bg_armory_blur.jpg") center / cover no-repeat; }
+
+      /* live activity log */
+      .x-act { margin-top: 16px; display: grid; gap: 12px; color: #f2f4ef; }
+      .x-act__head { display: flex; align-items: center; justify-content: space-between; }
+      .x-act__head h3 { margin: 0; font-size: 18px; }
+      .x-act__live { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--x-lime); }
+      .x-act__live i { width: 8px; height: 8px; border-radius: 50%; background: var(--x-lime); box-shadow: 0 0 0 4px rgb(204 255 0 / .15); animation: x-actp 1.6s ease-in-out infinite; }
+      @keyframes x-actp { 50% { opacity: .35; } }
+      .x-act__tabs { display: flex; gap: 6px; }
+      .x-act__tabs button { padding: 6px 12px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .14); background: transparent; color: rgb(242 244 239 / .7); font: inherit; font-size: 12px; cursor: pointer; }
+      .x-act__tabs button.is-on { background: var(--x-lime); color: #0b0d08; border-color: var(--x-lime); }
+      .x-act__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
+      .x-act__row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .07); text-decoration: none; color: inherit; }
+      .x-act__tag { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; background: rgb(204 255 0 / .12); color: var(--x-lime); }
+      .x-act__tag.is-sale { background: rgb(74 163 255 / .15); color: #6fb6ff; }
+      .x-act__tag.is-xfer { background: rgb(255 255 255 / .08); color: rgb(242 244 239 / .7); }
+      .x-act__mid { display: grid; gap: 2px; min-width: 0; }
+      .x-act__mid b { font-size: 14px; }
+      .x-act__mid span { font-size: 12px; color: rgb(242 244 239 / .55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .x-act__right { text-align: right; display: grid; gap: 2px; font-size: 12px; color: rgb(242 244 239 / .55); }
+      .x-act__right b { color: #f2f4ef; font-size: 13px; }
+      .x-act__empty { padding: 14px; text-align: center; font-size: 13px; color: rgb(242 244 239 / .55); }
+      .x-act__more { justify-self: center; font-size: 12px; color: rgb(242 244 239 / .6); }
       /* about / rarity / roadmap */
       .x-about { padding-block: clamp(36px, 7vw, 72px); }
       .x-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -1266,6 +1289,12 @@
               </div>
               <p class="x-mint__note" style="text-align:center;font-size:12px;opacity:.6;margin:0">Official collection only. Always mint from the link above.</p>
             </div>
+            <div class="x-panel x-act" data-activity>
+              <div class="x-act__head"><h3>Live activity</h3><span class="x-act__live"><i></i>On-chain</span></div>
+              <div class="x-act__tabs"><button type="button" class="is-on" data-act-f="all">All</button><button type="button" data-act-f="mint">Mints</button><button type="button" data-act-f="sale">Sales</button></div>
+              <ol class="x-act__list" data-act-list><li class="x-act__empty">Loading activity…</li></ol>
+              <a class="x-act__more" href="https://robinhoodchain.blockscout.com/address/0xe48d1bbf28afb85550f4f19b3e7ac0a32c2b715a" target="_blank" rel="noopener">View all on explorer</a>
+            </div>
           </div>
         </section>
         </div>
@@ -1429,11 +1458,67 @@
         tickPhase(); setInterval(tickPhase, 1000);
         /* live minted count from chain (read-only) */
         function loadMinted() {
-          fetch("https://robinhood-rpc.publicnode.com", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: "0xe48d1bbf28afb85550f4f19b3e7ac0a32c2b715a", data: "0x18160ddd" }, "latest"] }) })
+          fetch("https://rpc.mainnet.chain.robinhood.com", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: "0xe48d1bbf28afb85550f4f19b3e7ac0a32c2b715a", data: "0x18160ddd" }, "latest"] }) })
             .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.result || j.result === "0x") return; var n = parseInt(j.result, 16); if (isNaN(n)) return; $("[data-minted]").textContent = n.toLocaleString("en-US"); $("[data-supply-fill]").style.width = Math.min(100, n / MAX_SUPPLY * 100) + "%"; })
             .catch(function () {});
         }
         loadMinted(); setInterval(loadMinted, 30000);
+
+        /* ---- live activity log: mints + sales read from chain (Transfer events), read-only ---- */
+        (function () {
+          var box = document.querySelector("[data-activity]"); if (!box) return;
+          var RPC = "https://rpc.mainnet.chain.robinhood.com", CA = "0xe48d1bbf28afb85550f4f19b3e7ac0a32c2b715a";
+          var TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", ZERO = "0x0000000000000000000000000000000000000000";
+          var HIDE = ["0xdaf69b7d964fa2f3f244c63949120c1d08ff3869"]; /* team vault wallet mints are not listed */
+          var START = 125000000, SPAN = 9900000, list = box.querySelector("[data-act-list]"), filter = "all", groups = [], txCache = {}, blkCache = {};
+          var id = 0;
+          function rpc(m, p) { return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method: m, params: p }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw j.error; return j.result; }); }
+          function addr(t) { return "0x" + t.slice(-40); }
+          function short(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
+          function ago(ts) { var s = Math.max(1, Math.floor(Date.now() / 1000 - ts)); if (s < 60) return s + "s ago"; if (s < 3600) return Math.floor(s / 60) + "m ago"; if (s < 86400) return Math.floor(s / 3600) + "h ago"; return Math.floor(s / 86400) + "d ago"; }
+          function eth(wei) { var v = Number(BigInt(wei)) / 1e18; if (!v) return "Free"; return (v < 0.001 ? v.toPrecision(2) : v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")) + " ETH"; }
+          function getLogs(head) {
+            var calls = [];
+            for (var f = START; f <= head; f += SPAN) calls.push(rpc("eth_getLogs", [{ address: CA, fromBlock: "0x" + f.toString(16), toBlock: "0x" + Math.min(head, f + SPAN - 1).toString(16), topics: [TOPIC] }]));
+            return Promise.all(calls).then(function (r) { return [].concat.apply([], r); });
+          }
+          function render() {
+            var rows = groups.filter(function (g) { return filter === "all" || g.kind === filter; }).slice(0, 40);
+            if (!rows.length) { list.innerHTML = '<li class="x-act__empty">' + (groups.length ? "Nothing here yet." : "No activity yet.") + "</li>"; return; }
+            list.innerHTML = rows.map(function (g) {
+              var tag = g.kind === "mint" ? '<span class="x-act__tag">Mint</span>' : g.kind === "sale" ? '<span class="x-act__tag is-sale">Sale</span>' : '<span class="x-act__tag is-xfer">Transfer</span>';
+              var what = g.ids.length > 1 ? g.ids.length + " cards" : "#" + g.ids[0];
+              var who = g.kind === "mint" ? "by " + short(g.to) : short(g.from) + " → " + short(g.to);
+              var price = g.value == null ? "" : g.kind === "mint" ? eth(g.value) : (BigInt(g.value) > 0n ? eth(g.value) : "");
+              return '<li><a class="x-act__row" href="https://robinhoodchain.blockscout.com/tx/' + g.tx + '" target="_blank" rel="noopener">' + tag + '<span class="x-act__mid"><b>' + what + "</b><span>" + who + '</span></span><span class="x-act__right"><b>' + price + "</b><span>" + (g.ts ? ago(g.ts) : "") + "</span></span></a></li>";
+            }).join("");
+          }
+          function load() {
+            rpc("eth_blockNumber", []).then(function (h) { return getLogs(parseInt(h, 16)); }).then(function (logs) {
+              var byTx = {}, order = [];
+              logs.forEach(function (l) {
+                var from = addr(l.topics[1]), to = addr(l.topics[2]), tid = parseInt(l.topics[3], 16);
+                if (from === ZERO && HIDE.indexOf(to) !== -1) return;
+                var k = l.transactionHash + "|" + from + "|" + to;
+                if (!byTx[k]) { byTx[k] = { tx: l.transactionHash, from: from, to: to, ids: [], blk: parseInt(l.blockNumber, 16), kind: from === ZERO ? "mint" : "xfer" }; order.push(byTx[k]); }
+                byTx[k].ids.push(tid);
+              });
+              order.sort(function (a, b) { return b.blk - a.blk; });
+              var top = order.slice(0, 40);
+              return Promise.all(top.map(function (g) {
+                var pt = txCache[g.tx] ? Promise.resolve(txCache[g.tx]) : rpc("eth_getTransactionByHash", [g.tx]).then(function (t) { txCache[g.tx] = t; return t; });
+                var pb = blkCache[g.blk] ? Promise.resolve(blkCache[g.blk]) : rpc("eth_getBlockByNumber", ["0x" + g.blk.toString(16), false]).then(function (b) { blkCache[g.blk] = b; return b; });
+                return Promise.all([pt, pb]).then(function (r) {
+                  var t = r[0], b = r[1]; g.ts = b ? parseInt(b.timestamp, 16) : 0; g.value = t ? t.value : null;
+                  if (g.kind === "xfer" && t && BigInt(t.value) > 0n) g.kind = "sale";
+                  return g;
+                }).catch(function () { return g; });
+              })).then(function (gs) { groups = gs; render(); });
+            }).catch(function () { if (!groups.length) list.innerHTML = '<li class="x-act__empty">Activity is loading slowly. Try again in a moment.</li>'; });
+          }
+          box.querySelectorAll("[data-act-f]").forEach(function (b) { b.addEventListener("click", function () { box.querySelectorAll("[data-act-f]").forEach(function (x) { x.classList.toggle("is-on", x === b); }); filter = b.getAttribute("data-act-f"); render(); }); });
+          load(); setInterval(load, 30000); setInterval(render, 15000);
+        })();
 
         /* ---- wallet ---- */
         var walletBtns = $$("[data-wallet]");
